@@ -1,0 +1,112 @@
+@import "./kit/base.css";
+
+:root {
+  --bg: #1b1410;
+  --paper: #2c221b;
+  --line: #45362b;
+  --sand: #241b15;
+  --ink: #f6ecdf;
+  --muted: #bda891;
+  --accent: #ffb020;
+  --accent-dark: #b26f00;
+  --accent-ink: #2a1a05;
+  --reward: #2fb37a;
+  --reward-ink: #ffffff;
+  --good: #7be0a4;
+  --dark: #120d0a;
+  --on-dark: #f6ecdf;
+  --head: "Lilita One", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+}
+body { font-size: 17px; }
+h1, h2, h3 { font-family: var(--head); font-weight: 400; letter-spacing: 0.3px; }
+h2 { font-size: 26px; }
+.muted { color: var(--muted); }
+.btn { border: 0; border-radius: 14px; font-family: var(--body); font-weight: 800; font-size: 17px; background: #4a3a2e; color: var(--ink); box-shadow: 0 4px 0 #120d0a; }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #120d0a; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 5px 0 var(--accent-dark); }
+.btn.reward { background: var(--reward); color: #fff; box-shadow: 0 5px 0 #1b7a51; }
+.btn.gold { background: linear-gradient(90deg, #9ff3ff, #ffb8f6); color: #2a1a05; box-shadow: 0 5px 0 #6b5a8a; }
+.btn.big { min-height: 62px; font-size: 22px; font-family: var(--head); font-weight: 400; }
+.btn.ghost { background: transparent; box-shadow: none; color: var(--muted); }
+.btn.done { opacity: 0.55; }
+.btn svg { vertical-align: -3px; }
+.icon-btn { background: #4a3a2e; color: var(--ink); border: 0; }
+.icon-btn.glass { background: rgba(18, 13, 10, 0.72); color: #fff; }
+.coins { display: inline-flex; align-items: center; gap: 5px; background: rgba(18, 13, 10, 0.78); color: #fff; border-radius: 12px; padding: 5px 10px 5px 7px; font-weight: 800; }
+.sheet { background: #2c221b; color: var(--ink); }
+.eyebrow { color: var(--accent); text-transform: none; letter-spacing: 0; font-size: 15px; margin: 6px 0 0; }
+
+/* title */
+.screen.title { padding: 0; }
+.title-stage { position: absolute; inset: 0; }
+.title-stage canvas { width: 100%; height: 100%; display: block; }
+.title-top { position: relative; display: flex; align-items: center; padding: calc(var(--top) + 12px) 16px 0; }
+.title-card { position: relative; margin: 0 14px calc(var(--bottom) + var(--banner) + 14px); padding: 14px 18px 12px; background: rgba(30, 22, 17, 0.94); border-radius: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+.logo { display: flex; align-items: baseline; gap: 10px; font-family: var(--head); line-height: 0.9; }
+.logo .l1 { font-size: 58px; color: #fff; }
+.logo .l2 { font-size: 58px; color: var(--accent); }
+.title-card .tag { margin: 6px 0 12px; font-size: 17px; color: var(--muted); }
+.stats { justify-content: center; gap: 14px; font-size: 14px; color: var(--muted); }
+.stats b { color: var(--ink); }
+
+/* the mine */
+.screen.game { padding: 0; touch-action: none; }
+.screen.game canvas#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.screen.game .hud { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; padding: calc(var(--top) + 10px) 12px 0; pointer-events: none; }
+.screen.game .hud > * { pointer-events: auto; }
+.depth { display: flex; flex-direction: column; background: rgba(18, 13, 10, 0.78); color: #fff; border-radius: 12px; padding: 3px 12px 4px; line-height: 1.05; }
+.depth b { font-family: var(--head); font-weight: 400; font-size: 22px; }
+.depth small { color: var(--muted); font-size: 12px; font-weight: 700; }
+.gauges { position: absolute; top: calc(var(--top) + 64px); left: 12px; right: 12px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+.gauge { flex: 1; display: flex; align-items: center; gap: 5px; background: rgba(18, 13, 10, 0.78); color: #fff; border-radius: 12px; padding: 5px 8px; }
+.gauge .track { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+.gauge i { display: block; height: 100%; width: 50%; border-radius: 4px; transition: width 0.2s; }
+.gauge.fuel i { background: linear-gradient(90deg, #ff8a1f, #ffc23d); }
+.gauge.hull i { background: linear-gradient(90deg, #e0245e, #ff6b8a); }
+.gauge em { font-style: normal; font-weight: 800; font-size: 13px; min-width: 26px; text-align: right; }
+.gauge.low { animation: blink 0.9s step-end infinite; }
+@keyframes blink { 50% { background: rgba(224, 36, 94, 0.75); } }
+.hold { display: flex; align-items: center; gap: 4px; background: rgba(18, 13, 10, 0.78); color: #fff; border-radius: 12px; padding: 5px 10px; font-weight: 800; }
+.hold.full { background: rgba(224, 36, 94, 0.85); }
+.beam[hidden] { display: none; }
+.beam { position: absolute; right: 12px; top: calc(var(--top) + 106px); display: flex; align-items: center; gap: 4px; border: 0; border-radius: 12px; padding: 6px 12px; background: rgba(111, 75, 163, 0.92); color: #fff; font-family: var(--body); font-weight: 800; font-size: 14px; }
+.pads { position: absolute; left: 0; right: 0; bottom: calc(var(--bottom) + 14px); display: flex; justify-content: space-between; padding: 0 14px; pointer-events: none; }
+.at-surface .pads { bottom: calc(var(--bottom) + var(--banner) + 14px); }
+.pad-group { display: flex; gap: 12px; pointer-events: auto; }
+.pad { width: 74px; height: 74px; border-radius: 37px; border: 0; background: rgba(18, 13, 10, 0.72); color: #fff; display: grid; place-items: center; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 176, 32, 0.45); touch-action: none; }
+.pad:active { background: rgba(255, 176, 32, 0.85); color: #2a1a05; transform: translateY(2px); }
+#surface { position: absolute; left: 12px; right: 12px; bottom: calc(var(--bottom) + var(--banner) + 104px); }
+.surface-card { display: flex; flex-direction: column; gap: 8px; background: rgba(30, 22, 17, 0.94); border-radius: 20px; padding: 12px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45); }
+.surface-card .row { gap: 8px; }
+.surface-card .row .btn { flex: 1; min-height: 46px; font-size: 16px; }
+.surface-card .btn.wide { min-height: 46px; font-size: 16px; }
+.hint { margin: 0; font-size: 15px; color: var(--muted); }
+.pop { position: absolute; transform: translate(-50%, -50%); font-family: var(--head); font-size: 22px; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 0, 0, 0.5); pointer-events: none; animation: float 1.3s ease-out forwards; white-space: nowrap; z-index: 3; }
+.pop.big { font-size: 30px; }
+@keyframes float { from { opacity: 0; transform: translate(-50%, -30%) scale(0.6); } 20% { opacity: 1; transform: translate(-50%, -60%) scale(1.1); } to { opacity: 0; transform: translate(-50%, -170%) scale(1); } }
+
+/* sheets */
+.relic { text-align: center; }
+.relic-star { color: #ffd23f; display: flex; justify-content: center; }
+.relic-star svg { width: 72px; height: 72px; filter: drop-shadow(0 0 12px rgba(255, 210, 63, 0.6)); }
+.coins-line { display: flex; align-items: center; justify-content: center; gap: 4px; font-weight: 800; color: #ffd23f !important; font-size: 18px; }
+
+/* workshop */
+.up-card { display: flex; align-items: center; gap: 12px; background: var(--paper); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 4px 0 #120d0a; }
+.up-card b { display: block; font-size: 18px; }
+.up-card b .lvl { display: inline; color: var(--muted); font-size: 14px; }
+.up-card small { display: block; color: var(--muted); font-size: 14px; }
+.pips { display: flex; gap: 4px; margin-top: 6px; }
+.pips i { width: 16px; height: 7px; border-radius: 4px; background: #4a3a2e; }
+.pips i.on { background: var(--accent); }
+.maxed { font-weight: 800; color: var(--good); padding: 0 10px; }
+
+/* museum */
+.relics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+.relic-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 14px 8px; border-radius: 16px; background: var(--paper); color: var(--muted); }
+.relic-card .relic-ico { color: #4a3a2e; }
+.relic-card.found { color: var(--ink); background: linear-gradient(180deg, #3a2c20, #2c221b); }
+.relic-card.found .relic-ico { color: #ffd23f; }
+.relic-card b { font-size: 16px; }
+.relic-card small { font-size: 13px; color: var(--muted); }
