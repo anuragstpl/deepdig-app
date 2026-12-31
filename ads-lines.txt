@@ -1,0 +1,20 @@
+12-31 06:22:27.876  1813  2489 I DynamiteModule: Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:231004600
+12-31 06:22:27.876  1813  2489 I DynamiteModule: Selected remote version of com.google.android.gms.ads.dynamite, version >= 231004600
+12-31 06:22:28.417  1813  2489 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.dm': No such file or directory
+12-31 06:22:28.417  1813  2489 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.dm': No such file or directory
+12-31 06:22:28.498  1813  2489 D DynamitePackage: Instantiating com.google.android.gms.ads.adshield.ChimeraAdShieldCreatorImpl
+12-31 06:22:28.931  1065  1315 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
+12-31 06:22:28.931  1065  1315 W HeadsetPhoneState: startListenForPhoneState, no event to listen
+12-31 06:22:28.947  1143  1172 I IPCThreadState: oneway function results for code 2 on binder at 0x7628f58f2a90 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-31 06:22:29.258  1065  1315 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
+12-31 06:22:29.258  1065  1315 W HeadsetPhoneState: startListenForPhoneState, no event to listen
+12-31 06:22:30.659  1494  3333 I ModuleSetMgr: Computing pending module set with APKs: [[AdsFdrDynamite.integ:231004600100000], [Cronetdynamite:231818190800], [Dynamiteloader:231818190000], [Dynamitemodulesa:231818190000], [Dynamitemodulesc:231818190000], [Googlecertificates:231818190000], [Mapsdynamite:231818190000], [Measurementdynamite:231818190000]]
+12-31 06:22:30.743  1494  3333 W PackageParser: Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.apk Binary XML file line #15
+12-31 06:22:31.002  1065  1315 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
+12-31 06:22:31.002  1065  1315 W HeadsetPhoneState: startListenForPhoneState, no event to listen
+12-31 06:22:31.110  1065  1315 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
+12-31 06:22:31.110  1065  1315 W HeadsetPhoneState: startListenForPhoneState, no event to listen
+12-31 06:22:31.117  1065  1315 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
+12-31 06:22:31.118  1065  1315 W HeadsetPhoneState: startListenForPhoneState, no event to listen
+12-31 06:22:31.125  1065  1315 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
+12-31 06:22:31.125  1065  1315 W HeadsetPhoneState: startListenForPhoneState, no event to listen

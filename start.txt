@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.anuragstpl.deepdig/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.anuragstpl.deepdig/.MainActivity
+TotalTime: 1700
+WaitTime: 1702
+Complete
