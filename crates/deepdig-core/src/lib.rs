@@ -363,6 +363,17 @@ impl Game {
         json!({"top": top.max(-6), "rows": rows})
     }
 
+    /// Sinks down through empty cells on the thrusters: no damage, a little fuel per cell.
+    fn descend(&mut self) -> i32 {
+        let mut n = 0;
+        while self.save.row + 1 < DEPTH && self.save.mine.cell(self.save.x, self.save.row + 1) == AIR {
+            self.save.row += 1;
+            n += 1;
+        }
+        self.save.fuel = (self.save.fuel - 0.03 * n as f64).max(0.0);
+        n
+    }
+
     /// Falls down through empty cells, taking damage after a few.
     fn fall(&mut self, events: &mut Vec<Value>) -> i32 {
         let mut n = 0;
@@ -480,8 +491,16 @@ impl Game {
                 _ => {}
             }
         }
-        // flying up holds the digger where it is; anything else and it drops into empty space
-        let fell = if kind == "fly" { 0 } else { self.fall(&mut events) };
+        // flying up holds the digger where it is. Heading down (or rolling off the surface into a
+        // shaft) the thrusters brake all the way to the bottom: no harm, a little fuel. Sliding
+        // sideways off a ledge underground is a real fall.
+        let fell = if kind == "fly" {
+            0
+        } else if dy == 1 || row < 0 {
+            self.descend()
+        } else {
+            self.fall(&mut events)
+        };
         self.save.mine.deepest = self.save.mine.deepest.max(self.save.row);
         let first = self.save.row > self.save.deepest && self.save.row % 50 == 0 && self.save.row > 0;
         self.save.deepest = self.save.deepest.max(self.save.row);
@@ -780,25 +799,42 @@ mod tests {
             assert_eq!(r["kind"], "blocked");
             assert_eq!(r["events"][0]["kind"], "hard");
         }
-        // a long fall through a dug shaft costs hull
+        // heading back down a dug shaft from the surface: the thrusters brake, no harm
         let mut g = Game::load(None);
         run(&mut g, "state", json!({"now": T0}));
-        for r in 0..10 {
+        for r in 0..30 {
+            g.save.mine.set_dug(12, r);
+        }
+        g.save.x = 12;
+        g.save.row = -1;
+        let fuel = g.save.fuel;
+        let r = act(&mut g, "down");
+        if g.save.mine.cell(12, 30) != AIR {
+            assert_eq!(g.save.row, 29);
+            assert_eq!(g.save.hull, 10.0);
+            assert!(fuel - g.save.fuel < 1.2);
+            assert!(r["events"].as_array().unwrap().iter().all(|e| e["kind"] != "fall" && e["kind"] != "wrecked"));
+        }
+        // sliding sideways off a ledge into a long shaft costs hull
+        let mut g = Game::load(None);
+        run(&mut g, "state", json!({"now": T0}));
+        for r in 0..=10 {
             g.save.mine.set_dug(5, r);
         }
-        let solid = g.save.mine.cell(5, 10);
+        g.save.mine.set_dug(4, 0);
+        let solid = g.save.mine.cell(5, 11) != AIR && g.save.mine.cell(4, 1) != AIR;
         g.save.x = 4;
-        g.save.row = -1;
+        g.save.row = 0;
         let r = act(&mut g, "right");
-        if solid != AIR {
+        if solid {
             // a ten-cell fall: 7.2 damage
             assert_eq!(r["fell"], 10);
             assert!(r["events"].as_array().unwrap().iter().any(|e| e["kind"] == "fall" && (e["damage"].as_f64().unwrap() - 7.2).abs() < 1e-9));
-            assert_eq!(g.save.row, 9);
+            assert_eq!(g.save.row, 10);
             assert!((g.save.hull - 2.8).abs() < 1e-9);
             // another long fall wrecks it: towed up, the hold lost
             g.save.cargo = vec![COAL; 3];
-            for r in 10..20 {
+            for r in 11..21 {
                 g.save.mine.set_dug(5, r);
             }
             let r = run(&mut g, "drop", json!({"now": T0}));
@@ -866,14 +902,15 @@ mod tests {
         run(&mut g, "rescue", json!({"now": T0}));
         assert_eq!(g.save.row, -1);
         assert_eq!(g.save.cargo.len(), 3);
-        // a wreck loses the hold
+        // a wreck loses the hold (a fall off a ledge into a shaft)
         g.save.row = 30;
         g.save.hull = 1.0;
         g.save.fuel = 5.0;
-        for r in 31..40 {
-            g.save.mine.set_dug(g.save.x, r);
+        g.save.mine.set_dug(g.save.x, 30);
+        for r in 30..40 {
+            g.save.mine.set_dug(g.save.x + 1, r);
         }
-        let r = act(&mut g, "down");
+        let r = act(&mut g, "right");
         assert!(r["events"].as_array().unwrap().iter().any(|e| e["kind"] == "wrecked"));
         assert_eq!(g.save.row, -1);
         assert!(g.save.cargo.is_empty());

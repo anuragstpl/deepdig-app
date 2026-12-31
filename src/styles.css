@@ -110,3 +110,7 @@ h2 { font-size: 26px; }
 .relic-card.found .relic-ico { color: #ffd23f; }
 .relic-card b { font-size: 16px; }
 .relic-card small { font-size: 13px; color: var(--muted); }
+/* menu buttons side by side on one line: let them share the width, and drop their icons on narrow phones */
+.row > .btn.wide { flex: 1 1 0; min-width: 0; padding: 0 8px; }
+@media (max-width: 400px) { .row > .btn.wide > span:first-child:has(> svg) { display: none; } .row:has(> .btn.wide) { gap: 8px; } }
+.row.stats { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 14px; row-gap: 2px; } .row.stats > span { white-space: nowrap; }

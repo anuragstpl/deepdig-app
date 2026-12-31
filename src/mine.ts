@@ -369,7 +369,7 @@ export class MineView {
     this.flame.rotation.z = Math.PI;
     this.flame.position.set(0, -0.62, 0);
     r.add(this.flame);
-    this.head = new THREE.PointLight("#FFF2D6", 0, 10, 1.3);
+    this.head = new THREE.PointLight("#FFF2D6", 0, 10, 1);
     this.scene.add(this.head);
     r.scale.setScalar(0.92);
     this.scene.add(r);
@@ -508,10 +508,11 @@ export class MineView {
     const depth = Math.max(0, this.pos.y);
     // daylight fades with depth; the headlight takes over
     const day = Math.max(0, 1 - depth / 18);
-    this.hemi.intensity = 0.12 + 1.3 * day;
+    this.hemi.intensity = 0.22 + 1.2 * day;
     this.sun.intensity = 1.3 * day;
-    this.head.intensity = depth > 2 ? 26 : 0;
-    this.head.distance = this.lightRadius * 2.2;
+    // a better headlight lights further and brighter
+    this.head.intensity = depth > 2 ? 8 + 3.4 * this.lightRadius : 0;
+    this.head.distance = this.lightRadius * 2.2 + 1;
     const bg = new THREE.Color("#8FCBF0").lerp(new THREE.Color("#0B0806"), Math.min(1, (this.camY + 4) / 10));
     this.scene.background = bg;
     this.backMat.color.setScalar(0.5 + 0.5 * day);
